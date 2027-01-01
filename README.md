@@ -28,7 +28,7 @@ Integrate it from day one to make shipping updates easier as your project grows.
 
 1. **Clone the repository** using HTTPS, SSH, or GitHub CLI.
 2. **Copy the `updater` folder** into your Python project's root directory.
-3. **Configure `updater.py`:** Fill in the project name, current version, GitHub release API URL, repository URL, and restart command in the `info()` function. Keep the configuration consistent across the relevant Pydater files.
+3. **Configure `updater.py`:** Fill in the project name, current version, GitHub release API URL, repository URL, and restart command in the `updater.py` file. Keep the configuration consistent across the relevant Pydater files.
 4. **Configure `initial_checker.py`:** Add the same project information. This file checks whether an update succeeded after restarting and handles post-update cleanup.
 5. **Connect the functions** to your application's CLI or UI so users can trigger updates.
 6. **Prepare your release asset:**

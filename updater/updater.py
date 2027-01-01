@@ -10,17 +10,17 @@ import subprocess
 import sys
 
 
-def info():
-    Current_version = "0.0.0"
-    Project_name = ""
-    # Example: EnDek
-    Github_Release_API = ""
-    # Example: https://api.github.com/repos/jovancherian/EnDek/releases/latest
-    Github_Https = ""
-    # Example: https://github.com/jovancherian/EnDek/
-    Reset_command = ""
-    # Example: python Encrypter.py
-    return Current_version, Project_name, Github_Release_API, Github_Https, Reset_command
+
+Current_version = "0.0.0"
+Project_name = ""
+# Example: EnDek
+Github_Release_API = ""
+# Example: https://api.github.com/repos/jovancherian/EnDek/releases/latest
+Github_Https = ""
+# Example: https://github.com/jovancherian/EnDek/
+Reset_command = ""
+# Example: python Encrypter.py
+
 
 def update_checker(user_version, GitHub_API, Project_name):
     integer_user_version = user_version.split('.')
@@ -243,38 +243,37 @@ def installer(GitHub_API,project_name, restart_command):
         print("Update file are not available. Please re-run the update.")
 
 def update():
-    data = info()
-    if update_checker(user_version=data[0], GitHub_API=data[2],Project_name=data[1]) != "you are up to date!":
+    if update_checker(user_version=Current_version, GitHub_API=Github_Release_API,Project_name=Project_name) != "you are up to date!":
         sys.stdout.write("\r[░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0.0%")
         sys.stdout.flush()
-        if backup(Project_name=data[1]) == True :
+        if backup(Project_name=Project_name) == True :
             sys.stdout.write( "\r[████░░░░░░░░░░░░░░░░░░░░░░░░░░]  14.3%")
             sys.stdout.flush()
-            if download_update(Project_name=data[1], GitHub_API=data[2], GitHub_download_API=data[3]) == True:
+            if download_update(Project_name=Project_name, GitHub_API=Github_Release_API, GitHub_download_API=Github_Https) == True:
                 sys.stdout.write("\r[██████████░░░░░░░░░░░░░░░░░░░░]  35.7%")
-                sys.stdout.flush()
-                if sha_checker(GitHub_API=data[2], project_name=data[1]) == True:
+                sys.stdout.flush() 
+                if sha_checker(GitHub_API=Github_Release_API, project_name=Project_name) == True:
                     sys.stdout.write("\r[███████████████████░░░░░░░░░░░]  64.3%")
                     sys.stdout.flush()
-                    if extracter(project_name=data[1], GitHub_API=data[2]) == True:
+                    if extracter(project_name=Project_name, GitHub_API=Github_Release_API) == True:
                         sys.stdout.write("\r[█████████████████████████░░░░░]  85.7%")
                         sys.stdout.flush()
-                        installer(GitHub_API=data[2], project_name=data[1], restart_command=data[4])
+                        installer(GitHub_API=Github_Release_API, project_name=Project_name, restart_command=Reset_command)
 def force_update():
     data = info()
     sys.stdout.write("\r[░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0.0%")
     sys.stdout.flush()
-    if backup(Project_name=data[1]) == True :
+    if backup(Project_name=Project_name) == True :
         sys.stdout.write( "\r[████░░░░░░░░░░░░░░░░░░░░░░░░░░]  14.3%")
         sys.stdout.flush()
-        if download_update(Project_name=data[1], GitHub_API=data[2], GitHub_download_API=data[3]) == True:
+        if download_update(Project_name=Project_name, GitHub_API=Github_Release_API, GitHub_download_API=Github_Https) == True:
             sys.stdout.write("\r[██████████░░░░░░░░░░░░░░░░░░░░]  35.7%")
             sys.stdout.flush()
-            if sha_checker(GitHub_API=data[2], project_name=data[1]) == True:
+            if sha_checker(GitHub_API=Github_Release_API, project_name=Project_name) == True:
                 sys.stdout.write("\r[███████████████████░░░░░░░░░░░]  64.3%")
                 sys.stdout.flush()
-                if extracter(project_name=data[1], GitHub_API=data[2]) == True:
+                if extracter(project_name=Project_name, GitHub_API=Github_Release_API) == True:
                     sys.stdout.write("\r[█████████████████████████░░░░░]  85.7%")
                     sys.stdout.flush()
-                    installer(GitHub_API=data[2], project_name=data[1], restart_command=data[4])
+                    installer(GitHub_API=Github_Release_API, project_name=Project_name, restart_command=Reset_command)
 
