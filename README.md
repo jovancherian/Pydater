@@ -42,11 +42,7 @@ Integrate it from day one to make shipping updates easier as your project grows.
 
 **Important:** Follow the file structure expected by the installer and ensure the configuration matches your project before publishing a release.
 
-## 5. Functions
-
-### `info()`
-
-Defines the configuration required by Pydater.
+Define the configuration required by Pydater.
 
 ```python
 def info():
@@ -65,6 +61,8 @@ def info():
 ```
 
 Replace the example values with your project's details.
+
+## 5. Functions
 
 ### `update()`
 
